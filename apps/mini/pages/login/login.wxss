@@ -1,0 +1,30 @@
+.wrap {
+  padding: 80rpx 32rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.login-btn {
+  margin-top: 40rpx;
+}
+
+.dev {
+  margin-top: 40rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #292524;
+}
+
+.dev-btn {
+  margin-top: 16rpx;
+  background: #292524;
+  color: #fbbf24;
+}
+
+.error {
+  display: block;
+  margin-top: 24rpx;
+}

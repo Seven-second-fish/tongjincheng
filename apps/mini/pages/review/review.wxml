@@ -1,0 +1,43 @@
+<view class="wrap">
+  <situation-bar />
+  <text class="muted">请勿上传含身份证、银行卡等敏感信息。</text>
+
+  <view class="upload card" bindtap="onChoose">
+    <text wx:if="{{!preview}}">点击选择 png/jpg/webp（≤5MB）</text>
+    <image wx:else src="{{preview}}" mode="aspectFit" class="preview" />
+  </view>
+
+  <button class="btn-primary" disabled="{{!filePath || loading}}" bindtap="onSubmit">
+    {{loading ? '分析中…' : '开始复盘'}}
+  </button>
+
+  <text class="error" wx:if="{{error}}">{{error}}</text>
+
+  <view class="result" wx:if="{{result}}">
+    <view class="card coach-main-card">
+      <text class="coach-label">教练结论</text>
+      <text class="summary">{{result.analysis.summary}}</text>
+    </view>
+
+    <view class="card block">
+      <text class="label">对方信号</text>
+      <text>{{result.analysis.partnerSignals}}</text>
+    </view>
+    <view class="card block">
+      <text class="label">你的问题</text>
+      <text>{{result.analysis.selfIssues}}</text>
+    </view>
+
+    <view class="card block" wx:if="{{result.analysis.issues.length}}">
+      <text class="label">问题点</text>
+      <text wx:for="{{result.analysis.issues}}" wx:key="*this" class="item">· {{item}}</text>
+    </view>
+
+    <view class="card block" wx:if="{{result.analysis.suggestions.length}}">
+      <text class="label">建议动作</text>
+      <text wx:for="{{result.analysis.suggestions}}" wx:key="*this" class="item">· {{item}}</text>
+    </view>
+
+    <button class="btn-primary" bindtap="goReply">根据复盘写回复 →</button>
+  </view>
+</view>

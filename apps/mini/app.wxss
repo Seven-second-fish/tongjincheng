@@ -1,0 +1,45 @@
+page {
+  background: #0c0a09;
+  color: #fafaf9;
+  font-size: 28rpx;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background: #f59e0b;
+  color: #0c0a09;
+  border-radius: 16rpx;
+  font-weight: 500;
+}
+
+.btn-primary[disabled] {
+  opacity: 0.4;
+}
+
+.card {
+  background: rgba(28, 25, 23, 0.9);
+  border: 1rpx solid #292524;
+  border-radius: 24rpx;
+  padding: 28rpx;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0c0a09;
+  border: 1rpx solid #44403c;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  color: #fafaf9;
+}
+
+.muted {
+  color: #a8a29e;
+  font-size: 24rpx;
+}
+
+.error {
+  color: #f87171;
+  font-size: 24rpx;
+}

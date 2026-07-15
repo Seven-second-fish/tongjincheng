@@ -1,0 +1,17 @@
+<view class="wrap">
+  <view class="card">
+    <view class="title">微信登录</view>
+    <text class="muted">登录后可使用对话、截图复盘与回复建议</text>
+
+    <button class="btn-primary login-btn" loading="{{loading}}" bindtap="onWechatLogin">
+      {{loading ? '登录中…' : '微信一键登录'}}
+    </button>
+
+    <view class="dev" wx:if="{{showDev}}">
+      <text class="muted">开发态（未配置 AppID 时）：用 mock code</text>
+      <button size="mini" class="dev-btn" bindtap="onDevLogin">模拟登录</button>
+    </view>
+
+    <text class="error" wx:if="{{error}}">{{error}}</text>
+  </view>
+</view>

@@ -1,0 +1,61 @@
+<view class="wrap">
+  <situation-bar />
+
+  <view class="tip muted" wx:if="{{messages.length === 0}}">
+    <text>先填情境，再点示例或直接问：</text>
+    <view class="examples">
+      <view
+        class="chip"
+        wx:for="{{examples}}"
+        wx:key="*this"
+        data-text="{{item}}"
+        bindtap="onExample"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="list" scroll-into-view="{{scrollInto}}">
+    <block wx:for="{{messages}}" wx:key="index">
+      <view id="m{{index}}" class="row {{item.role === 'user' ? 'row-user' : 'row-bot'}}">
+        <view wx:if="{{item.role === 'user'}}" class="bubble user">{{item.content}}</view>
+        <view wx:else class="coach">
+          <text class="coach-label">结论</text>
+          <text class="coach-main">{{item.structured.conclusion}}</text>
+          <block wx:if="{{item.structured.reasoning}}">
+            <text class="coach-label">依据</text>
+            <text class="coach-sub">{{item.structured.reasoning}}</text>
+          </block>
+          <view class="coach-next" wx:if="{{item.structured.nextAction}}">
+            <text class="coach-label">下一步</text>
+            <text>{{item.structured.nextAction}}</text>
+          </view>
+          <view class="followups" wx:if="{{item.structured.followUps.length}}">
+            <view
+              class="chip"
+              wx:for="{{item.structured.followUps}}"
+              wx:for-item="q"
+              wx:key="*this"
+              data-text="{{q}}"
+              bindtap="onExample"
+            >{{q}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{loading}}" class="muted loading">祖师爷正在拆…</view>
+  </scroll-view>
+
+  <text class="error" wx:if="{{error}}">{{error}}</text>
+
+  <view class="composer">
+    <textarea
+      class="input"
+      value="{{input}}"
+      maxlength="2000"
+      placeholder="描述当下纠结…"
+      auto-height
+      bindinput="onInput"
+    />
+    <button class="btn-primary send" disabled="{{!input || loading}}" bindtap="onSend">咨询</button>
+  </view>
+</view>

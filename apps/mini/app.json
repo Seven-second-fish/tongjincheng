@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/chat/chat",
+    "pages/review/review",
+    "pages/reply/reply"
+  ],
+  "window": {
+    "navigationBarTitleText": "童锦程练爱助手",
+    "navigationBarBackgroundColor": "#0c0a09",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0c0a09",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#a8a29e",
+    "selectedColor": "#f59e0b",
+    "backgroundColor": "#0c0a09",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "咨询"
+      },
+      {
+        "pagePath": "pages/review/review",
+        "text": "复盘"
+      },
+      {
+        "pagePath": "pages/reply/reply",
+        "text": "回复"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

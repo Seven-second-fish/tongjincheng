@@ -1,0 +1,73 @@
+.wrap {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.label {
+  color: #a8a29e;
+  font-size: 24rpx;
+}
+
+.reply-text {
+  display: block;
+  margin-bottom: 12rpx;
+  line-height: 1.55;
+}
+
+.rationale {
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.foot {
+  text-align: center;
+  margin-top: 8rpx;
+}
+
+.from-review {
+  border-color: rgba(120, 53, 15, 0.5);
+  background: rgba(69, 26, 3, 0.25);
+}
+
+.coach-label {
+  display: block;
+  font-size: 20rpx;
+  color: #f59e0b;
+  letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+
+.styles {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.style-chip {
+  border: 1rpx solid #44403c;
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+}
+
+.style-chip.on {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.style-t {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.reply-card {
+  border-left: 4rpx solid #f59e0b;
+}

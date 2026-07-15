@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "situation-bar": "/components/situation-bar/situation-bar"
+  },
+  "navigationBarTitleText": "帮写回复"
+}

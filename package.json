@@ -1,0 +1,14 @@
+{
+  "name": "tongjincheng",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"pnpm --filter @tongjincheng/api dev\" \"pnpm --filter @tongjincheng/web dev\"",
+    "build": "pnpm --filter @tongjincheng/shared build && pnpm --filter @tongjincheng/api build && pnpm --filter @tongjincheng/web build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm --filter @tongjincheng/api test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}

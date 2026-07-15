@@ -1,0 +1,30 @@
+<view class="sit">
+  <view class="sit-head" bindtap="toggle">
+    <view>
+      <text class="sit-label">关系情境</text>
+      <text class="sit-sum">{{summary}}</text>
+    </view>
+    <text class="muted">{{open ? '收起' : '展开'}}</text>
+  </view>
+  <view wx:if="{{open}}" class="sit-body">
+    <text class="muted">关系阶段</text>
+    <view class="chips">
+      <view
+        wx:for="{{stages}}"
+        wx:key="*this"
+        class="chip {{stage === item ? 'on' : ''}}"
+        data-stage="{{item}}"
+        bindtap="onStage"
+      >{{item}}</view>
+    </view>
+    <text class="muted">我的目标</text>
+    <input class="input" value="{{goal}}" placeholder="判断去留 / 找回主动权…" bindinput="onGoal" />
+    <text class="muted">补充</text>
+    <textarea class="input" value="{{notes}}" placeholder="认识多久、最近冲突…" auto-height bindinput="onNotes" />
+    <view class="review-badge" wx:if="{{hasReview}}">已带入复盘结论</view>
+    <view class="sit-actions">
+      <text class="muted">三页共用，自动写入请求</text>
+      <text class="clear" bindtap="onClear">清空</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,34 @@
+<view class="wrap">
+  <view class="hero">
+    <text class="eyebrow">深情祖师爷视角</text>
+    <text class="title">真诚才是</text>
+    <text class="title accent">最高级的套路</text>
+    <text class="muted desc">用吸引力、给台阶、别考验人性的方式，帮你看透关系。</text>
+  </view>
+
+  <view class="card user-row" wx:if="{{user}}">
+    <text>{{user.displayName}}</text>
+    <button class="link" size="mini" bindtap="onLogout">退出</button>
+  </view>
+  <view class="card user-row" wx:else>
+    <text class="muted">登录后使用核心功能</text>
+    <button class="btn-primary mini-btn" size="mini" bindtap="goLogin">去登录</button>
+  </view>
+
+  <view class="features">
+    <view class="card feature" bindtap="goChat">
+      <text class="feature-title">对话咨询</text>
+      <text class="muted">直白分析情感困惑</text>
+    </view>
+    <view class="card feature" bindtap="goReview">
+      <text class="feature-title">截图复盘</text>
+      <text class="muted">上传聊天找出问题</text>
+    </view>
+    <view class="card feature" bindtap="goReply">
+      <text class="feature-title">帮写回复</text>
+      <text class="muted">给你 2~3 条候选</text>
+    </view>
+  </view>
+
+  <text class="muted foot">仅供参考。开发时请关闭「校验合法域名」。</text>
+</view>
